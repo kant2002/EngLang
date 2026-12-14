@@ -205,3 +205,24 @@ I believe value is abstract concept which we don't really want to normalize init
 - We have signature of the operation which logically explain it's goal.
 - We have very specific implementation of the operation which we know (impl sometimes can deviate from generic spirit)
 - Some undefined operation can be specified when people encounter them in real life
+
+# Conditional statements
+
+Most programming languages define conditional statements as `if..then..else` construct. But in English we usually say `if..then` and then continue with some other statement. As it's visible in the FLOW-MATIC example, we can have multiple `if..then` statements in a row, and somehow that means it's preserve context of the previous `if..then` statement. So maybe we have 2 ways of expressing conditional statements. Let's says we have logical if..then..else construct, and then we have mattern matching construct.
+```
+if `condition` then `statement_1` else `statement_2`.
+```
+and
+```
+statement_define_comparison_context.
+if `context_match_1` then `statement_1`.
+if `context_match_2`, `statement_2`.
+otherwise `statement_3`.
+```
+
+both indicates that we have context for the conditional statement, but first one is more explicit and one time use and second one is more implicit and preserve context when matched.
+So probably we can represent this as state machine with 2 hidden states. First state is `current context` and second is `last context`. The `if` perform validation of current context and then move that value into `last context`. `current context` is cleared. The each statement which would be executed, looking at the `current context` and if it positive, it executes.
+
+The multi-if statement assumes that there some operations which operate on the `current context` and modifies it. For example when we `compare` we can produce 3 states, -1,0, +1. Then `greater` matcher would check number in the `current context` and transform it to boolean value. `last context` is needed for `else`/`otherwise` statements to work.
+
+`context_match` is probably regular statement which can be expressed using the same rules. For programing language it's usually unadvised to have hidden context, but for human readable language it's natural to have small hidden context. Have to think how to express defining matchers and logical operations in the if.

@@ -6,6 +6,7 @@ Reserved words
 a
 is
 the
+if
 ```
 
 Identifier
